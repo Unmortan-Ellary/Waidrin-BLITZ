@@ -27,13 +27,11 @@ CYOA experience with the limitless freedom of generative AI. It's an RPG unlike
 any other.
 
 
-## Main story interface
+## Main Story Interface
 
-![Main](https://github.com/user-attachments/assets/f0040c07-86c4-456e-8b3a-c25c7ab85293)
+<img width="1436" height="2846" alt="image" src="https://github.com/user-attachments/assets/1fac3a35-1e77-4057-849c-d8f89eee7ea1" />
 
-<img width="961" height="1897" alt="image" src="https://github.com/user-attachments/assets/7070f727-c028-4b00-a40a-07750794361f" />
-
-## Genre selection screen
+## Genre Selection Screen
 
 Note that only the fantasy genre is currently implemented.
 
