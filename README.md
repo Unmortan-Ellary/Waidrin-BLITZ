@@ -100,6 +100,7 @@ Waidrin's code (which you are very welcome to do!).
 ## License
 
 Copyright &copy; 2025  Philipp Emanuel Weidmann (<pew@worldwidemann.com>)
+Copyright &copy; 2027  Unmortan Ellary
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU Affero General Public License as published by
