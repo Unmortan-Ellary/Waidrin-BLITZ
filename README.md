@@ -2,51 +2,57 @@
 
 ![Waidrin](/public/images/logo.png)
 
-## About This Fork
+## About This Fork:
 
-WIP
+### Waidrin BLITZ designed around CORE principles:
 
----
+- **Modernization:** Fully supports models like Gemma 4, GLM 5.2 or newer, supports long thinking without problems. Extended limits and reworked prompts. Compatible with any modern `llama.Cpp` based endpoints that supports `OpenAI API`. Reworked visuals for more complete polished look.
 
-**Waidrin** is a purpose-built role-playing game engine powered by an LLM.
-It is designed around an asynchronous, fully typed, fully validating state machine
-that uses constrained generation based on JSON schemas to dynamically create
-locations and characters as the story progresses, and keep track of them.
-Waidrin produces structured narrative events, not just chat messages.
-It can handle potentially thousands of characters and locations,
-without ever losing sight of what is happening.
+- **Grounded:** Not a NEXT big thing. Aimed at quick, rough and randomly chaotic RP sessions with `Easy Start - Easy Death - Easy Start` motto. Clean interface and curated features without clutter. Without TTS or Image Generation - this is a BOOK like `BYOI` experience (Bring Your OWN Imagination).
 
-While the engine itself is headless and can power any frontend, Waidrin comes
-with its own beautiful React-based frontend that is co-evolving with the engine
-to drive development forward. The frontend features AI-generated artwork
-that adds flavor and atmosphere to text-first storytelling.
+- **Portable:** Whole RP system compiled into a single easy to run `*.html` file that embeds all graphics, fonts, engine and other assets to be around 3-5mb total. Dependency free, portable (supports JSON export / import), easy to use experience, just a TAB in your browser.
 
-At each turn, the player is presented with a choice of multiple AI-suggested actions,
-but they can also provide a different action as freeform text. This blends a classic
-CYOA experience with the limitless freedom of generative AI. It's an RPG unlike
-any other.
+### Waidrin BLITZ systems:
 
+- **TURN System:** Allows extended control over Chat History packed as TURNs. Each TURN consists of `USER Message, LLM Message (Versions), CHAR Introductions, Actions`. Each `Version` stores unique regenerated `LLM Message, CHAR Introductions, Actions`. By `Deleting` last (1/1) `Version` you will return to previous TURN. Not stellar, but easy to understand, hard to break solution.
 
-## Main Story Interface
+- **STATE System:** Save / Load your sessions as `JSON` files. Design your OWN adventures and SHARE it with friends, same as you share CHARA cards.
+
+### Tips and Tricks:
+
+- **Be Creative:** LLMs are good at extending already given unique concepts, but they are `NOT` good at creating unique concepts on their own, for LLMs the most generic and overused ideas are the `best` ones to use, since they are mathematically correct options. This is why `YOU` need to be creative and provide interesting ideas for your LLM and then explore those ideas together.
+
+- **World Info:** Focus on most unique and interesting facts about your world, there is no point describing most generic aspects - LLM will fill those gaps. Treat `World Info` as System Prompt for your world: add most crucial instructions, rules, lore, factions.
+
+- **Character Info:** If you want an interesting story - be an interesting character! If your character just an `Adventurer` without purpose or goals, you'll end up wandering around aimlessly, LLM needs a good hints what to do with your character and how to progress the story. Be more specific about who you are and what you're after - `you are Dragon Slayer and want to track down a Dragon? Ask people about it! You are a Demon Hunter and now your hand is possessed by a Succubus Queen and Inquisition is hot on your heels?` Oh there will be a LOT of interaction!
+
+- **Master State Debugger:** `State Debugger` is a powerfull tool that allows full control of your settings and active session, almost any problem can be solved using this tool. Change or add any `Sampler`, tweak API, copy or paste `CHARs`, edit any location, message or variable.
+
+## About Waidrin:
+
+**Waidrin** is a purpose-built role-playing game engine powered by an LLM. It is designed around an asynchronous, fully typed, fully validating state machine that uses constrained generation based on JSON schemas to dynamically create locations and characters as the story progresses, and keep track of them. Waidrin produces structured narrative events, not just chat messages. It can handle potentially thousands of characters and locations, without ever losing sight of what is happening.
+
+While the engine itself is headless and can power any frontend, Waidrin comes with its own beautiful React-based frontend that is co-evolving with the engine to drive development forward. The frontend features AI-generated artwork that adds flavor and atmosphere to text-first storytelling.
+
+At each turn, the player is presented with a choice of multiple AI-suggested actions, but they can also provide a different action as freeform text. This blends a classic CYOA experience with the limitless freedom of generative AI. It's an RPG unlike any other.
+
+## Main Story Interface:
 
 <img width="1436" height="2846" alt="image" src="https://github.com/user-attachments/assets/1fac3a35-1e77-4057-849c-d8f89eee7ea1" />
 
-## Genre Selection Screen
+## Genre Selection Screen:
 
 Note that only the fantasy genre is currently implemented.
 
 ![Genre](https://github.com/user-attachments/assets/d3d168f6-2d19-4917-8be9-cc3b2869a56a)
 
+## Character Selection Screen
 
-## Character selection screen
-
-The system generates a suitable character name and biography from the player's
-base choices. The player has the option to override those generated attributes.
+The system generates a suitable character name and biography from the player's base choices. The player has the option to override those generated attributes.
 
 ![Character](https://github.com/user-attachments/assets/844eb154-4379-4331-8a69-25ff3596695a)
 
 ![Generating](https://github.com/user-attachments/assets/22c4e6b3-f891-4c00-a0a8-ce242635660e)
-
 
 ## Installation
 
@@ -58,7 +64,6 @@ cd waidrin
 npm install
 npm run build
 ```
-
 
 ## Running
 
@@ -72,8 +77,7 @@ is recommended). Once you have that set up, run
 npm run start
 ```
 
-from Waidrin's installation directory, open the displayed URL in the browser,
-and follow the instructions.
+from Waidrin's installation directory, open the displayed URL in the browser, and follow the instructions.
 
 You can also use
 
@@ -81,16 +85,12 @@ You can also use
 npm run dev
 ```
 
-to run in development mode, which gives you features like hot reload and
-React Strict Mode, and is probably what you want if you plan to work on
-Waidrin's code (which you are very welcome to do!).
-
+to run in development mode, which gives you features like hot reload and React Strict Mode, and is probably what you want if you plan to work on Waidrin's code (which you are very welcome to do!).
 
 ## License
 
-Copyright &copy; 2025 - Philipp Emanuel Weidmann (<pew@worldwidemann.com>).
-
-Copyright &copy; 2027 - Unmortan Ellary.
+- Copyright &copy; 2025 - Philipp Emanuel Weidmann (<pew@worldwidemann.com>).
+- Copyright &copy; 2027 - Unmortan Ellary.
 
 This program is free software: you can redistribute it and/or modify it under the terms of the GNU Affero General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
 
@@ -99,3 +99,7 @@ This program is distributed in the hope that it will be useful, but WITHOUT ANY 
 You should have received a copy of the GNU Affero General Public License along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 **By contributing to this project, you agree to release your contributions under the same license.**
+
+---
+
+- In Good Memory of Philipp Emanuel Weidmann (P-E-W) - Your Ideas will not be Forgotten.
