@@ -31,6 +31,7 @@ any other.
 
 ![Main](https://github.com/user-attachments/assets/f0040c07-86c4-456e-8b3a-c25c7ab85293)
 
+<img width="961" height="1897" alt="image" src="https://github.com/user-attachments/assets/7070f727-c028-4b00-a40a-07750794361f" />
 
 ## Genre selection screen
 
