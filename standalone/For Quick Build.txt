@@ -1,0 +1,7 @@
+cd waidrin                # the folder containing package.json and standalone/
+
+bun install               # installs esbuild (devDep) and sharp (comes in via next@15.4.7)
+
+bun run build             # MANDATORY prerequisite — see explanation below
+
+node standalone/build-standalone.mjs ./waidrin.html
