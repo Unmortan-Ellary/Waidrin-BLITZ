@@ -46,7 +46,7 @@ Note that only the fantasy genre is currently implemented.
 
 ![Genre](https://github.com/user-attachments/assets/d3d168f6-2d19-4917-8be9-cc3b2869a56a)
 
-## Character Selection Screen
+## Character Selection Screen:
 
 The system generates a suitable character name and biography from the player's base choices. The player has the option to override those generated attributes.
 
@@ -54,7 +54,7 @@ The system generates a suitable character name and biography from the player's b
 
 ![Generating](https://github.com/user-attachments/assets/22c4e6b3-f891-4c00-a0a8-ce242635660e)
 
-## Installation
+## Installation:
 
 Make sure you have Git and Node.js installed, then run the following commands:
 
@@ -65,7 +65,7 @@ npm install
 npm run build
 ```
 
-## Running
+## Running:
 
 To use Waidrin, you need a running
 [llama.cpp server](https://github.com/ggml-org/llama.cpp/tree/master/tools/server)
@@ -87,7 +87,7 @@ npm run dev
 
 to run in development mode, which gives you features like hot reload and React Strict Mode, and is probably what you want if you plan to work on Waidrin's code (which you are very welcome to do!).
 
-## License
+## License:
 
 - Copyright &copy; 2025 - Philipp Emanuel Weidmann (<pew@worldwidemann.com>).
 - Copyright &copy; 2027 - Unmortan Ellary.
