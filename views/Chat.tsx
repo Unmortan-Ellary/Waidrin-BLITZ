@@ -9,7 +9,7 @@ import ErrorBar from "@/components/ErrorBar";
 import EventView from "@/components/EventView";
 import ProcessingBar from "@/components/ProcessingBar";
 import { abort, isAbortError, next, regenerateActions, regenerateNarration } from "@/lib/engine";
-import { deleteEventVersion, swipeEventVersion, useStateStore } from "@/lib/state";
+import { deleteEventVersion, hasLocationChangeAbove, swipeEventVersion, useStateStore } from "@/lib/state";
 
 // If the user has scrolled further up than this distance (in pixels) from
 // the bottom, new content must not move the scroll position.
@@ -39,7 +39,15 @@ export default function Chat() {
   // Deleting the very first LLM answer entirely would break the game, so its
   // Delete button is disabled while it is the only version; deleting single
   // versions of it (and any version of any other answer) remains possible.
-  const lastNarrationDeleteDisabled = lastNarrationIndex === firstNarrationIndex && lastNarrationVersionCount <= 1;
+  // The same applies to answers that contain a location change, i.e. when a
+  // location description is displayed above the message: the state mutations
+  // of a location change (new location, protagonist and character location
+  // indices, scene summary) cannot be rolled back, so deleting the last
+  // version (1/1) of such an answer would desynchronize the game state from
+  // the event history and break the game.
+  const lastNarrationDeleteDisabled =
+    lastNarrationVersionCount <= 1 &&
+    (lastNarrationIndex === firstNarrationIndex || hasLocationChangeAbove(events, lastNarrationIndex));
 
   const eventsContainerRef = useRef<HTMLDivElement | null>(null);
 
