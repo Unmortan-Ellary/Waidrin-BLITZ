@@ -68,7 +68,8 @@ At each turn, the player is presented with a choice of multiple AI-suggested act
 
 ### For Standalone `*.HTML` Build:
 
-- WIP
+- Just download latest Build of [Waidrin BLITZ v0.*** rc*](https://github.com/Unmortan-Ellary/Waidrin-BLITZ/releases).
+- This is all-in-one compiled `*.html` file that includes all graphics, fonts, engine etc.
 
 ### For `Node.JS` Build / Development:
 
@@ -87,7 +88,7 @@ npm run build
 
 1. To use Waidrin BLITZ, you need a running [llama.cpp server](https://github.com/ggml-org/llama.cpp/tree/master) or [Kobold.cpp server](https://github.com/LostRuins/koboldcpp) or any `Endpoint` compatible with `OpenAI API` protocol.
 2. With the Model of your choice ([Artemis 31B v1.2](https://huggingface.co/bartowski/TheDrummer_Artemis-31B-v1.2-GGUF) is recommended).
-3. WIP
+3. Once you have set everything up, open `Waidrin BLITZ v0.*** rc*.html` in the Browser, and follow the instructions.
 
 ### For `Node.JS` Build / Development:
 
@@ -99,7 +100,7 @@ npm run build
     npm run start
     ```
 
-    From Waidrin BLITZ's installation directory, open the displayed URL in the browser, and follow the instructions.
+    From Waidrin BLITZ's installation directory, open the displayed URL in the Browser, and follow the instructions.
 
     You can also use
 
