@@ -42,24 +42,40 @@ At each turn, the player is presented with a choice of multiple AI-suggested act
 
 ## Genre Selection Screen:
 
-Note that only the fantasy genre is currently implemented.
+- **Note:** Only the fantasy genre is currently implemented.
 
-![Genre](https://github.com/user-attachments/assets/d3d168f6-2d19-4917-8be9-cc3b2869a56a)
+<img width="1098" height="718" alt="image" src="https://github.com/user-attachments/assets/6b24317b-6b33-4b7a-9393-97334a74cd7e" />
 
 ## Character Selection Screen:
 
-The system generates a suitable character name and biography from the player's base choices. The player has the option to override those generated attributes.
+- The system generates a suitable character name and biography from the player's base choices. The player has the option to override those generated attributes.
 
-![Character](https://github.com/user-attachments/assets/844eb154-4379-4331-8a69-25ff3596695a)
+<img width="1092" height="734" alt="image" src="https://github.com/user-attachments/assets/c58d6f6d-625c-41c9-9c83-bb6c7d916ddb" />
 
-![Generating](https://github.com/user-attachments/assets/22c4e6b3-f891-4c00-a0a8-ce242635660e)
+## Art of Waidrin BLITZ:
+
+- There is 15+ curated `Location Types` available for Waidrin BLITZ, each one with unique Artwork.
+- Artwork compositions were carefully designed on paper first and then executed using detailed BBOX prompting method, each image was properly `upscaled` and `inpaint` fixed.
+- Only Local OPEN Models were used: `Krea 2` and `MiniMax H3` for Artwork, `GLM 5.x` for Coding.
+
+<img width="1280" height="512" alt="shop" src="https://github.com/user-attachments/assets/088bd8e0-0f4a-4d4c-a206-fe587b9b8304" />
+<img width="1280" height="512" alt="tavern" src="https://github.com/user-attachments/assets/409b7d3c-07b8-44c6-94c3-d857602fb38e" />
+<img width="1280" height="512" alt="academy" src="https://github.com/user-attachments/assets/4f798190-2be5-421f-a828-90d62383740e" />
+<img width="1280" height="512" alt="sea" src="https://github.com/user-attachments/assets/0678d6d9-8a4f-416e-a9d8-715e8fb1014c" />
+<img width="1280" height="512" alt="castle" src="https://github.com/user-attachments/assets/45578cfc-9e79-43eb-9629-c8388b88aad3" />
 
 ## Installation:
 
-Make sure you have Git and Node.js installed, then run the following commands:
+### For Standalone `*.HTML` Build:
+
+- WIP
+
+### For `Node.JS` Build / Development:
+
+- Make sure you have `Git` and `Node.js` installed, then run the following commands:
 
 ```
-git clone https://github.com/p-e-w/waidrin.git
+git clone https://github.com/Unmortan-Ellary/Waidrin-BLITZ.git
 cd waidrin
 npm install
 npm run build
@@ -67,25 +83,41 @@ npm run build
 
 ## Running:
 
-To use Waidrin, you need a running
-[llama.cpp server](https://github.com/ggml-org/llama.cpp/tree/master/tools/server)
-with the model of your choice
-([Mistral Small 2506](https://huggingface.co/bartowski/mistralai_Mistral-Small-3.2-24B-Instruct-2506-GGUF)
-is recommended). Once you have that set up, run
+### For Standalone `*.HTML` Build:
 
-```
-npm run start
-```
+1. To use Waidrin BLITZ, you need a running [llama.cpp server](https://github.com/ggml-org/llama.cpp/tree/master) or [Kobold.cpp server](https://github.com/LostRuins/koboldcpp) or any `Endpoint` compatible with `OpenAI API` protocol.
+2. With the Model of your choice ([Artemis 31B v1.2](https://huggingface.co/bartowski/TheDrummer_Artemis-31B-v1.2-GGUF) is recommended).
+3. WIP
 
-from Waidrin's installation directory, open the displayed URL in the browser, and follow the instructions.
+### For `Node.JS` Build / Development:
 
-You can also use
+1. To use Waidrin BLITZ, you need a running [llama.cpp server](https://github.com/ggml-org/llama.cpp/tree/master) or [Kobold.cpp server](https://github.com/LostRuins/koboldcpp) or any `Endpoint` compatible with `OpenAI API` protocol.
+2. With the Model of your choice ([Artemis 31B v1.2](https://huggingface.co/bartowski/TheDrummer_Artemis-31B-v1.2-GGUF) is recommended).
+3. Once you have set everything up, run:
 
-```
-npm run dev
-```
+    ```
+    npm run start
+    ```
 
-to run in development mode, which gives you features like hot reload and React Strict Mode, and is probably what you want if you plan to work on Waidrin's code (which you are very welcome to do!).
+    From Waidrin BLITZ's installation directory, open the displayed URL in the browser, and follow the instructions.
+
+    You can also use
+
+    ```
+    npm run dev
+    ```
+
+    To run in development mode, which gives you features like hot reload and React Strict Mode, and is probably what you want if you plan to work on Waidrin BLITZ's code (which you are very welcome to do!).
+
+- To compile Waidrin BLITZ into single `*.html` file: run `standalone/build-standalone.mjs` script.
+
+## Useful Links to OpenAI API Compatible Endpoints (free):
+
+- `https://generativelanguage.googleapis.com/v1beta/openai/v1` (Google API).
+- `https://openrouter.ai/api/v1` (OpenRouter API).
+- `https://api.groq.com/openai/v1` (Groq API).
+- `https://api.mistral.ai/v1` (Mistral API).
+- `https://net.beaverai.org/v1` (BeaverNet API).
 
 ## License:
 
