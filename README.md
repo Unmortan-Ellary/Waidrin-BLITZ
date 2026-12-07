@@ -12,7 +12,7 @@
 
 - **Portable:** Whole RP system compiled into a single easy to run `*.html` file that embeds all graphics, fonts, engine and other assets to be around 3-5mb total. Dependency free, portable (supports JSON export / import), easy to use experience, just a TAB in your browser.
 
-### Waidrin BLITZ systems:
+### Waidrin BLITZ Systems:
 
 - **TURN System:** Allows extended control over Chat History packed as TURNs. Each TURN consists of `USER Message, LLM Message (Versions), CHAR Introductions, Actions`. Each `Version` stores unique regenerated `LLM Message, CHAR Introductions, Actions`. By `Deleting` last (1/1) `Version` you will return to previous TURN. Not stellar, but easy to understand, hard to break solution.
 
