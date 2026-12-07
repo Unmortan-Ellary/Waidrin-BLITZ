@@ -456,10 +456,47 @@ export function swipeEventVersion(eventIndex: number, direction: -1 | 1): void {
 }
 
 /**
+ * Whether a location change event exists above the narration event at the
+ * given index within the same LLM answer, i.e. whether a location
+ * description is displayed above the message in the chat.
+ *
+ * The answer starts at the action that the narration answers (or at the
+ * beginning of the events for the first answer of a chat); everything
+ * between that action and the narration belongs to the same answer, e.g.
+ * an earlier narration followed by a location change (see deleteEventPair).
+ *
+ * If this is the case, deleting the last version (1/1) of the narration
+ * would delete the location change event together with the rest of the
+ * answer. The state mutations performed for a location change (new
+ * location, protagonist and character location indices, scene summary)
+ * cannot be rolled back, so the game state would desynchronize from the
+ * event history and the game would break.
+ */
+export function hasLocationChangeAbove(events: Event[], narrationIndex: number): boolean {
+  if (narrationIndex < 0 || narrationIndex >= events.length) {
+    return false;
+  }
+
+  for (let i = narrationIndex - 1; i >= 0; i--) {
+    if (events[i].type === "action") {
+      // The action that the narration answers is the start of its answer,
+      // so no location change of this answer is above the narration.
+      break;
+    }
+    if (events[i].type === "location_change") {
+      return true;
+    }
+  }
+
+  return false;
+}
+
+/**
  * Delete the current version of an event. If other versions exist, the next
  * one (or the previous one if there is no next one) is selected instead.
  * If no other version exists, the event is deleted completely, together with
- * its counterpart in the action/narration pair it belongs to.
+ * its counterpart in the action/narration pair it belongs to, unless that
+ * would break the game (see deleteEventPair).
  */
 export function deleteEventVersion(eventIndex: number): void {
   if (eventIndex < 0) {
@@ -494,6 +531,15 @@ export function deleteEventVersion(eventIndex: number): void {
  * narration answering it. Therefore, deleting an action also deletes the
  * narration answering it, and deleting a narration also deletes the action
  * it answers.
+ *
+ * Deletion is refused when it would break the game: when no narration event
+ * would remain (the chat cannot continue without one), and when the deleted
+ * events contain a location change. The state mutations performed for a
+ * location change (new location, protagonist and character location
+ * indices, scene summary) cannot be rolled back, so removing its event
+ * would desynchronize the game state from the event history. These mirror
+ * the conditions under which the chat view disables the Delete button;
+ * guarding here as well makes the protection independent of the UI.
  */
 function deleteEventPair(state: WritableDraft<StoredState>, eventIndex: number): void {
   const event = state.events[eventIndex];
@@ -512,6 +558,19 @@ function deleteEventPair(state: WritableDraft<StoredState>, eventIndex: number):
         break;
       }
     }
+  }
+
+  // Refuse deletions that would leave no narration event (see comment above).
+  if (state.events.slice(0, start).every((event) => event.type !== "narration")) {
+    return;
+  }
+
+  // Refuse deletions that would remove a location change event (see comment
+  // above). A location description above the deleted message means the game
+  // state was mutated for the new location, and those mutations cannot be
+  // rolled back by deleting events.
+  if (state.events.slice(start).some((event) => event.type === "location_change")) {
+    return;
   }
 
   spliceEventsWithHistoryReindex(state, start, state.events.length - start, []);
