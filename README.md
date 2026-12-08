@@ -55,7 +55,7 @@ At each turn, the player is presented with a choice of multiple AI-suggested act
 ## Art of Waidrin BLITZ:
 
 - There is 15+ curated `Location Types` available for Waidrin BLITZ, each one with unique Artwork.
-- Artwork compositions were carefully designed on paper first and then executed using detailed BBOX prompting method, each image was properly `upscaled` and `inpaint` fixed.
+- Artwork compositions were carefully designed on paper first and then generated using detailed BBOX prompting method, each image was properly `upscaled` and `inpaint` fixed.
 - Only Local OPEN Models were used: `Krea 2` and `MiniMax H3` for Artwork, `GLM 5.x` for Coding.
 
 <img width="1280" height="512" alt="shop" src="https://github.com/user-attachments/assets/088bd8e0-0f4a-4d4c-a206-fe587b9b8304" />
