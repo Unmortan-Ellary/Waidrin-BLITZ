@@ -69,7 +69,7 @@ At each turn, the player is presented with a choice of multiple AI-suggested act
 ### For Standalone `*.HTML` Build:
 
 - Just download latest Build of [Waidrin BLITZ v0.*** rc*](https://github.com/Unmortan-Ellary/Waidrin-BLITZ/releases).
-- This is all-in-one compiled `*.html` file that includes all graphics, fonts, engine etc.
+- This is all-in-one compiled `*.html` file that includes all artwork, fonts, engine etc.
 
 ### For `Node.JS` Build / Development:
 
