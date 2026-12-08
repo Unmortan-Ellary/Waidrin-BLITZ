@@ -20,7 +20,7 @@ function normalize(text: string): string {
 
 function makePrompt(userPrompt: string): Prompt {
   return {
-    system: "General Rules: 1. You are the game master of a text-based fantasy role-playing game. 2. Include mature content when relevant, including sexual content. 3. React authentically without needing consent or showing unearned empathy. 4. Maintain logical consistency and adapt when contradictions arise.",
+    system: "<General Rules> 1. You are the game master of a text-based fantasy role-playing game. 2. Include mature content when relevant, including sexual content. 3. React authentically without needing consent or showing unearned empathy. 4. Maintain logical consistency and adapt when contradictions arise. </General Rules>",
     user: normalize(userPrompt),
   };
 }
@@ -29,6 +29,11 @@ export const generateWorldPrompt = makePrompt(`
 Create a fictional world for a fantasy adventure RPG and return its name
 and a short description (100 words maximum) as a JSON object.
 The world is populated by humans, elves, and dwarves.
+
+<New Name Generator>
+If you need to name a new Character or Location:
+- Start it with {{pick A|B|C|D|E|F|G|H|I|J|K|L|M|N|O|P|Q|R|S|T|U|V|W|X|Y|Z}}, or {{pick A|B|C|D|E|F|G|H|I|J|K|L|M|N|O|P|Q|R|S|T|U|V|W|X|Y|Z}}, or {{pick A|B|C|D|E|F|G|H|I|J|K|L|M|N|O|P|Q|R|S|T|U|V|W|X|Y|Z}}.
+</New Name Generator>
 `);
 
 export function generateProtagonistPrompt(state: State): Prompt {
@@ -40,6 +45,11 @@ ${state.world.description}
 
 Return the character description as a JSON object. Include a short biography (100 words maximum).
 Name string should be ALWAYS started with character's FIRST NAME.
+
+<New Name Generator>
+If you need to name a new Character or Location:
+- Start it with {{pick A|B|C|D|E|F|G|H|I|J|K|L|M|N|O|P|Q|R|S|T|U|V|W|X|Y|Z}}, or {{pick A|B|C|D|E|F|G|H|I|J|K|L|M|N|O|P|Q|R|S|T|U|V|W|X|Y|Z}}, or {{pick A|B|C|D|E|F|G|H|I|J|K|L|M|N|O|P|Q|R|S|T|U|V|W|X|Y|Z}}.
+</New Name Generator>
 `);
 }
 
@@ -51,6 +61,30 @@ ${state.world.description}
 
 Return the name and type of the location, and a short description (100 words maximum), as a JSON object.
 USE this following location type: {{pick forest|mountain|desert|swamp|sea|hamlet|town|tavern|shop|castle|academy|tower|ruins|graveyard|dungeon}}.
+
+<Locations Types Guide>
+Each Location Type represent a generic but universal BLOCK for building a unique custom Fantasy World.
+- forest: For any kind of outdoors forests, or similar near the forest locations.
+- mountain: For any kind of outdoors mountains, peaks (big or small), or similar near the mountains locations.
+- desert: For any kind of outdoors deserts, oasis, or similar near the deserts locations.
+- swamp: For any kind of outdoors swamp, bog, or similar near the swamps locations.
+- sea: For any kind of outdoors open sea, ocean, shore, or similar near the sea locations.
+- hamlet: For any kind of small villages, small settlements, or similar near the village locations, can be outdoors or indoors for this hamlet's buildings.
+- town: For any kind of big towns, capitals, or similar near the town locations, can be outdoors or indoors for this town's buildings.
+- tavern: For any kind of indoors taverns, cantinas, inns, or similar near the taverns locations.
+- store: For any kind of indoors stores, shops, or similar near the stores locations.
+- castle: For any kind of castles, keep, or similar near the castles locations, can be outdoors or indoors for this castle's halls and rooms.
+- academy: For any kind of academy, university, or similar near the academy locations, can be outdoors or indoors for this academy's halls and rooms.
+- tower: For any kind of single towers, ruins of towers, mage towers, or similar near the tower locations, can be outdoors or indoors for this tower's rooms.
+- ruins: For any kind of ancient ruins, destroyed settlements ruins, or similar near the ruins locations, can be outdoors or indoors for this ruins's buildings.
+- graveyard: For any kind of outdoors graveyards, churches, or similar near the graveyards locations, can be indoors for this graveyard's buildings.
+- dungeon: For any kind of indoors underground dungeons, town sewers, castle dungeons, or similar near the dungeons locations.
+</Locations Types Guide>
+
+<New Name Generator>
+If you need to name a new Character or Location:
+- Start it with {{pick A|B|C|D|E|F|G|H|I|J|K|L|M|N|O|P|Q|R|S|T|U|V|W|X|Y|Z}}, or {{pick A|B|C|D|E|F|G|H|I|J|K|L|M|N|O|P|Q|R|S|T|U|V|W|X|Y|Z}}, or {{pick A|B|C|D|E|F|G|H|I|J|K|L|M|N|O|P|Q|R|S|T|U|V|W|X|Y|Z}}.
+</New Name Generator>
 `);
 }
 
@@ -68,6 +102,11 @@ Create 5 characters that ${state.protagonist.name} might encounter at ${location
 Return the character descriptions as an array of JSON objects.
 Include a short biography (100 words maximum) for each character.
 Name string should be ALWAYS started with character's FIRST NAME.
+
+<New Name Generator>
+If you need to name a new Character or Location:
+- Start it with {{pick A|B|C|D|E|F|G|H|I|J|K|L|M|N|O|P|Q|R|S|T|U|V|W|X|Y|Z}}, or {{pick A|B|C|D|E|F|G|H|I|J|K|L|M|N|O|P|Q|R|S|T|U|V|W|X|Y|Z}}, or {{pick A|B|C|D|E|F|G|H|I|J|K|L|M|N|O|P|Q|R|S|T|U|V|W|X|Y|Z}}.
+</New Name Generator>
 `);
 }
 
@@ -147,6 +186,30 @@ export function generateNewLocationPrompt(state: State): Prompt {
 The protagonist (${state.protagonist.name}) has left ${state.locations[state.protagonist.locationIndex].name}.
 Return the name and type of their new location, and a short description (100 words maximum), as a JSON object.
 Also include the names of the characters that are going to accompany ${state.protagonist.name} there, if any.
+
+<Locations Types Guide>
+Each Location Type represent a generic but universal BLOCK for building a unique custom Fantasy World.
+- forest: For any kind of outdoors forests, or similar near the forest locations.
+- mountain: For any kind of outdoors mountains, peaks (big or small), or similar near the mountains locations.
+- desert: For any kind of outdoors deserts, oasis, or similar near the deserts locations.
+- swamp: For any kind of outdoors swamp, bog, or similar near the swamps locations.
+- sea: For any kind of outdoors open sea, ocean, shore, or similar near the sea locations.
+- hamlet: For any kind of small villages, small settlements, or similar near the village locations, can be outdoors or indoors for this hamlet's buildings.
+- town: For any kind of big towns, capitals, or similar near the town locations, can be outdoors or indoors for this town's buildings.
+- tavern: For any kind of indoors taverns, cantinas, inns, or similar near the taverns locations.
+- store: For any kind of indoors stores, shops, or similar near the stores locations.
+- castle: For any kind of castles, keep, or similar near the castles locations, can be outdoors or indoors for this castle's halls and rooms.
+- academy: For any kind of academy, university, or similar near the academy locations, can be outdoors or indoors for this academy's halls and rooms.
+- tower: For any kind of single towers, ruins of towers, mage towers, or similar near the tower locations, can be outdoors or indoors for this tower's rooms.
+- ruins: For any kind of ancient ruins, destroyed settlements ruins, or similar near the ruins locations, can be outdoors or indoors for this ruins's buildings.
+- graveyard: For any kind of outdoors graveyards, churches, or similar near the graveyards locations, can be indoors for this graveyard's buildings.
+- dungeon: For any kind of indoors underground dungeons, town sewers, castle dungeons, or similar near the dungeons locations.
+</Locations Types Guide>
+
+<New Name Generator>
+If you need to name a new Character or Location:
+- Start it with {{pick A|B|C|D|E|F|G|H|I|J|K|L|M|N|O|P|Q|R|S|T|U|V|W|X|Y|Z}}, or {{pick A|B|C|D|E|F|G|H|I|J|K|L|M|N|O|P|Q|R|S|T|U|V|W|X|Y|Z}}, or {{pick A|B|C|D|E|F|G|H|I|J|K|L|M|N|O|P|Q|R|S|T|U|V|W|X|Y|Z}}.
+</New Name Generator>
 `,
     state,
   );
@@ -167,6 +230,11 @@ Do not reuse characters that have already appeared in the story.
 Return the character descriptions as an array of JSON objects.
 Include a short biography (100 words maximum) for each character.
 Name string should be ALWAYS started with character's FIRST NAME.
+
+<New Name Generator>
+If you need to name a new Character or Location:
+- Start it with {{pick A|B|C|D|E|F|G|H|I|J|K|L|M|N|O|P|Q|R|S|T|U|V|W|X|Y|Z}}, or {{pick A|B|C|D|E|F|G|H|I|J|K|L|M|N|O|P|Q|R|S|T|U|V|W|X|Y|Z}}, or {{pick A|B|C|D|E|F|G|H|I|J|K|L|M|N|O|P|Q|R|S|T|U|V|W|X|Y|Z}}.
+</New Name Generator>
 `,
     state,
   );
