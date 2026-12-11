@@ -135,7 +135,7 @@ ${promptPreamble}
 Here is what has happened so far:
 ${context}
 
-
+---
 
 ${normalizedPrompt}
 `);
@@ -154,6 +154,14 @@ Write 2-3 paragraphs (no more than 200 words in total).
 Stop when it is the protagonist's turn to speak or act.
 Remember to refer to the protagonist (${state.protagonist.name}) as "you" in your narration.
 Do not explicitly ask the protagonist for a response at the end; they already know what is expected of them.
+
+<Logic Rules>
+- Answer Option 1: [Type: {{pick Lying|Agreement|Disagreement}} AS {{pick Question|Action|Telling}} THAT IS {{pick Lawful|Neutral|Chaotic}}-{{pick Initiative|Passive}}].
+
+- Don't change the Type of Option 1: Your GOAL to adapt your answer as Option 1 already formed Type.
+- Based on this Option 1 form your next answer.
+- Types Guide: Lying: Means that one of the characters is lying in this situation. Agreement: Means that one of the characters okay with this situation. Disagreement: Means that one of the characters not okay with this situation at all. Question: Means that one of the characters is asking a question. Action: Means that one of the character performing an action. Telling: Means that one of the characters is telling something. Lawful: An alignment for option that usually means something good. Neutral: An alignment for option that usually means something balanced. Chaotic: An alignment for option that usually means something bad and mean. Initiative: Means one of the characters will be bold to lead and be active. Passive: Means one of the characters will be more hesitant and inactive.
+</Logic Rules>
 `,
     state,
   );
