@@ -1,6 +1,6 @@
 # // Waidrin BLITZ
 
-![Waidrin](/public/images/logo.png)
+<img width="1536" height="768" alt="logo" src="https://github.com/user-attachments/assets/3cef5327-714d-4f87-b810-7d811e6b8017" />
 
 ## About This Fork:
 
